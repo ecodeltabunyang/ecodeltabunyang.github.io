@@ -385,7 +385,8 @@ footer a{color:var(--gold-soft)}
 .figgrid img{display:block;width:100%}
 .figgrid .fg-wide{grid-column:span 2}
 .figgrid .fg-wide img{aspect-ratio:16/9;object-fit:cover;object-position:center 62%}
-.figgrid .fg-sq img{aspect-ratio:1/1;object-fit:contain;background:var(--cream-warm)}
+.figgrid .fg-sq img{aspect-ratio:4/3;object-fit:cover}
+.figgrid .fg-plan img{aspect-ratio:4/3;object-fit:contain;background:var(--cream-warm)}
 .figcap{padding:11px 15px;font-size:11.5px;line-height:1.6;color:var(--gray);letter-spacing:-0.01em;border-top:1px solid var(--line);background:#fff}
 .figcap b{color:var(--navy);font-weight:600}
 .figcap span{margin-left:6px;color:var(--gray-light);font-size:11px}
@@ -410,8 +411,9 @@ footer a{color:var(--gold-soft)}
 .loc-maps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .loc-maps figure,.loc-parks figure,.transit-fig{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
 .loc-maps img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
-.loc-parks{display:grid;grid-template-columns:1.22fr .78fr;gap:14px;margin-top:14px}
-.loc-parks img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.loc-parks{display:grid;grid-template-columns:1.22fr .78fr;gap:14px;margin-top:14px;align-items:stretch}
+.loc-parks figure{display:flex;flex-direction:column}
+.loc-parks img{display:block;width:100%;height:100%;flex:1;min-height:0;object-fit:cover}
 .transit-fig{max-width:620px;margin:4px auto 26px}
 .transit-fig img{display:block;width:100%;aspect-ratio:9/8;object-fit:contain;background:#fff}
 
@@ -493,6 +495,7 @@ footer a{color:var(--gold-soft)}
   .figgrid{grid-template-columns:1fr;gap:12px;margin-top:34px}
   .figgrid .fg-wide{grid-column:span 1}
   .figgrid .fg-wide img{aspect-ratio:13/9}
+  .figgrid .fg-plan img{aspect-ratio:1/1}
   .loc-maps{grid-template-columns:1fr}
   .bb-cards{grid-template-columns:1fr}
   .bene-band-in{max-width:none}
@@ -599,7 +602,7 @@ footer a{color:var(--gold-soft)}
         <img src="assets/sec01-aerial.jpg" alt="엘가로제비앙 단지 조감도" loading="lazy">
         <figcaption class="figcap"><b>조감도</b> — 5블록 11개동과 단지 조경<span>이미지컷</span></figcaption>
       </figure>
-      <figure class="fg-sq">
+      <figure class="fg-plan">
         <img src="assets/sec01-plan.jpg" alt="엘가로제비앙 단지 배치도" loading="lazy">
         <figcaption class="figcap"><b>단지 배치도</b> — 501동~511동 · 전기차 충전소는 지상 배치<span>자료 기준</span></figcaption>
       </figure>
@@ -654,7 +657,7 @@ footer a{color:var(--gold-soft)}
       <img src="assets/sec02-view.jpg" alt="서낙동강 노을 조망" loading="lazy">
       <div class="bene-band-in">
         <p class="bb-k">Limited Special Sale</p>
-        <p class="bb-h">계약금 <b>0원</b>,<br>지금 계약하고 입주까지 시간을 법니다</p>
+        <p class="bb-h">계약금 <b>0원</b>,<br>지금 계약하고 시간을 법니다</p>
         <p class="bb-p">신용대출 이자지원으로 계약금 마련 부담을 낮추고, 계약축하금으로 시작 비용을 더했습니다.</p>
         <div class="bb-cards">
           <div>
