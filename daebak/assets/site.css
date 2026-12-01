@@ -647,7 +647,7 @@ ul,ol{list-style:none}
 .sec-dark .shot-img{border-color:rgba(243,220,158,.3)}
 .sec-dark .shot figcaption{color:rgba(252,246,234,.55)}
 .sec-dark .shot figcaption b{color:var(--gold-bright)}
-.figlist{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:30px}
+.figlist{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:30px}
 .ilist.ilist-1{grid-template-columns:1fr}
 .ilist.ilist-1 li:nth-child(odd){border-right:0}
 .ilist.ilist-1 li:first-child{border-top:0}
