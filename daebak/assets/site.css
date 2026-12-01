@@ -656,8 +656,9 @@ ul,ol{list-style:none}
   .figlist{grid-template-columns:1fr;gap:20px}
   .imgtop{padding:20px 0 44px}
   .shot-img::after{margin:6px}
-  .fig-badge span{padding:9px 12px;font-size:10.5px}
-  .fig-badge b{font-size:13.5px}
+  .fig-badge span{padding:8px 10px;font-size:10px}
+  .fig-badge b{font-size:13px}
+  .fig-badge span:nth-child(3){display:none}
   .ar-219{aspect-ratio:16/9}
 }
 
