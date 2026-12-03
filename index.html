@@ -1258,5 +1258,109 @@ footer a{color:var(--gold-soft)}
   }
 })();
 </script>
+<!-- 유입경로 자동 추적: ?src= / ?utm_source= 또는 유입 도메인을 방문예약 폼의 '유입 경로' 칸에 자동 입력 -->
+<script>
+(function () {
+  var ENTRY_ID = 'entry.1461505122';
+  var STORE_KEY = 'elga_src';
+  var CHANNELS = {
+    'insta': '인스타그램', 'instagram': '인스타그램',
+    'blog': '네이버블로그', 'naver_blog': '네이버블로그', 'naverblog': '네이버블로그',
+    'clip': '네이버클립', 'naver_clip': '네이버클립', 'naverclip': '네이버클립',
+    'threads': '스레드',
+    'fb': '페이스북', 'facebook': '페이스북',
+    'meta': '메타광고', 'meta_ad': '메타광고', 'metaad': '메타광고',
+    'youtube': '유튜브쇼츠', 'shorts': '유튜브쇼츠', 'youtube_shorts': '유튜브쇼츠',
+    'tiktok': '틱톡',
+    'daangn': '당근', 'karrot': '당근'
+  };
+  var REFERRERS = [
+    ['instagram.com', '인스타그램'],
+    ['blog.naver.com', '네이버블로그'],
+    ['clip.naver.com', '네이버클립'],
+    ['threads.net', '스레드'],
+    ['threads.com', '스레드'],
+    ['facebook.com', '페이스북'],
+    ['fb.com', '페이스북'],
+    ['youtube.com', '유튜브쇼츠'],
+    ['youtu.be', '유튜브쇼츠'],
+    ['tiktok.com', '틱톡'],
+    ['daangn.com', '당근'],
+    ['karrotmarket.com', '당근']
+  ];
+
+  function normalize(v) {
+    return String(v == null ? '' : v).trim().toLowerCase().replace(/[\s\-]+/g, '_');
+  }
+
+  function fromQuery() {
+    var m = (window.location.search || '').match(/[?&](?:src|utm_source)=([^&#]*)/i);
+    if (!m) return null;
+    var raw = '';
+    try { raw = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { raw = m[1]; }
+    raw = raw.trim();
+    if (!raw) return null;
+    return CHANNELS[normalize(raw)] || raw;
+  }
+
+  function fromStorage() {
+    try { return window.sessionStorage.getItem(STORE_KEY); } catch (e) { return null; }
+  }
+
+  function fromReferrer() {
+    var ref = document.referrer || '';
+    if (!ref) return null;
+    var host = '';
+    try { host = new URL(ref).hostname.toLowerCase(); } catch (e) { return null; }
+    if (!host || host === window.location.hostname) return null;
+    for (var i = 0; i < REFERRERS.length; i++) {
+      var d = REFERRERS[i][0];
+      if (host === d || host.slice(-(d.length + 1)) === '.' + d) return REFERRERS[i][1];
+    }
+    return null;
+  }
+
+  function resolveSource() {
+    var q = fromQuery();
+    if (q) {
+      try { window.sessionStorage.setItem(STORE_KEY, q); } catch (e) {}
+      return q;
+    }
+    return fromStorage() || fromReferrer() || '직접방문';
+  }
+
+  function applySource(src) {
+    var links = document.querySelectorAll('a[href*="docs.google.com/forms"]');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href');
+      if (!href) continue;
+      var url = href.split('#')[0];
+      var qi = url.indexOf('?');
+      var base = qi >= 0 ? url.slice(0, qi) : url;
+      var params = [];
+      if (qi >= 0) {
+        var parts = url.slice(qi + 1).split('&');
+        for (var j = 0; j < parts.length; j++) {
+          if (parts[j] && !/^(usp|entry\.\d+)=/.test(parts[j])) params.push(parts[j]);
+        }
+      }
+      params.push('usp=pp_url');
+      params.push(ENTRY_ID + '=' + encodeURIComponent(src));
+      links[i].setAttribute('href', base + '?' + params.join('&'));
+    }
+  }
+
+  var SRC = resolveSource();
+  applySource(SRC);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { applySource(SRC); });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href*="docs.google.com/forms"]') : null;
+    if (a) applySource(SRC);
+  }, true);
+})();
+</script>
 </body>
 </html>
