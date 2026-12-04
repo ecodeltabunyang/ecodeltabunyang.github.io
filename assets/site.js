@@ -36,7 +36,7 @@
       if (hit) { shown++; label = card.getAttribute('data-name') || label; }
     });
     if (cmp) {
-      ['elga', 'edu', 'ggang'].forEach(function (c) {
+      ['elga', 'rc', 'ggang'].forEach(function (c) {
         cmp.classList.toggle('dim-' + c, key !== 'all' && key !== c);
       });
     }
