@@ -54,7 +54,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .nav-cta:hover{background:var(--gold);color:var(--navy-deep)}
 .nav.solid{background:rgba(11,20,34,.94);backdrop-filter:saturate(160%) blur(12px);border-bottom-color:rgba(201,169,97,.22);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
 .nav.solid .nav-in{height:66px}
-.nav.solid .brand-txt{font-size:16px}
+@media (min-width:901px){.nav.solid .brand-txt{font-size:16px}}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--navy-deep);overflow:hidden;isolation:isolate}
