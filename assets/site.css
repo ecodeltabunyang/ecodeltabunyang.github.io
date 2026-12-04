@@ -742,10 +742,10 @@ footer a{color:var(--gold-soft)}
   .brand{gap:9px}
   .brand-mark{width:24px;height:24px}
   .brand-txt{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;row-gap:1px;font-size:14px;line-height:1.2;letter-spacing:-0.01em}
-  .brand-txt .bt-region{font-size:9.5px;line-height:1.35;letter-spacing:.015em;color:rgba(255,255,255,.72);font-family:var(--sans);font-weight:500}
+  .brand-txt .bt-region{font-size:10px;line-height:1.4;letter-spacing:.01em;color:rgba(255,255,255,.76);font-family:var(--sans);font-weight:500}
   .brand-txt .bt-tail{display:flex;align-items:baseline;gap:4px}
-  .brand-txt .bt-sep{font-size:11px;color:rgba(201,169,97,.6)}
-  .brand-txt .bt-name{font-size:14px;line-height:1.2;letter-spacing:-0.01em}
+  .brand-txt .bt-sep{font-size:12px;color:rgba(201,169,97,.62)}
+  .brand-txt .bt-name{font-size:15px;line-height:1.2;letter-spacing:-0.015em}
   .nav-cta span.t{display:none}
   .catbar-in{padding:10px 18px;gap:8px}
   .catbar .lbl{display:none}
