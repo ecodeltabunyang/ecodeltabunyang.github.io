@@ -37,9 +37,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   border-bottom:1px solid transparent;
 }
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:78px;max-width:1320px;margin:0 auto;padding:0 28px}
-.brand{display:flex;align-items:baseline;gap:10px;color:#fff;flex:none;white-space:nowrap}
-.brand b{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:-0.02em}
-.brand span{font-size:9.5px;letter-spacing:.28em;color:var(--gold-soft);text-transform:uppercase;opacity:.85}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;flex:none;min-width:0}
 .nav-links{display:flex;align-items:center;gap:30px}
 .nav-links a{font-size:14px;color:rgba(255,255,255,.82);letter-spacing:-0.01em;position:relative;padding:6px 0;transition:color .2s}
 .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .3s ease}
@@ -56,7 +54,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .nav-cta:hover{background:var(--gold);color:var(--navy-deep)}
 .nav.solid{background:rgba(11,20,34,.94);backdrop-filter:saturate(160%) blur(12px);border-bottom-color:rgba(201,169,97,.22);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
 .nav.solid .nav-in{height:66px}
-.nav.solid .brand b{font-size:19px}
+.nav.solid .brand-txt{font-size:16px}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--navy-deep);overflow:hidden;isolation:isolate}
@@ -320,7 +318,8 @@ section{position:relative}
 .contact h2{color:#fff}
 .contact .lead{color:rgba(255,255,255,.72)}
 .agent{display:flex;align-items:center;gap:18px;margin-top:34px;padding:22px 24px;border:1px solid rgba(201,169,97,.34);border-radius:var(--r);background:rgba(255,255,255,.04)}
-.agent .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#22344F,#0F1D36);border:1px solid rgba(201,169,97,.5);font-family:var(--serif);font-size:19px;color:var(--gold-soft);flex:none}
+.agent .av{width:52px;height:52px;border-radius:50%;flex:none;overflow:hidden;background:#F8F6F1;border:1px solid rgba(201,169,97,.55);box-shadow:0 0 0 3px rgba(201,169,97,.10)}
+.agent .av img,.bb-card .av img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
 .agent .who{font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
 .agent .name{font-size:19px;font-weight:600;color:#fff;letter-spacing:-0.02em;margin-top:3px}
 .agent .tel{margin-left:auto;text-align:right;font-family:var(--serif);font-size:clamp(19px,2.2vw,26px);color:#fff;letter-spacing:-0.01em;white-space:nowrap}
@@ -420,8 +419,7 @@ footer a{color:var(--gold-soft)}
 @media (max-width:900px){
   .nav-links{display:none}
   .nav-in{height:64px;padding:0 18px}
-  .brand b{font-size:18px}
-  .brand span{display:none}
+  .brand-txt{font-size:14px;column-gap:6px}
   .nav-cta{padding:9px 15px;font-size:12.5px}
   .spec-grid,.plan-wrap,.com-grid,.contact-in{grid-template-columns:1fr}
   .loc-grid{grid-template-columns:1fr}
@@ -500,12 +498,15 @@ footer a{color:var(--gold-soft)}
 
 /* ---------- 브랜드 헤더 ---------- */
 .nav-in{max-width:1320px}
-.brand{display:flex;align-items:center;gap:11px;color:#fff;flex:none;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;flex:none;min-width:0}
 .brand-mark{width:30px;height:30px;flex:none;color:var(--gold)}
-.brand-txt{display:flex;flex-direction:column;line-height:1.15}
-.brand-txt b{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:-0.01em;color:#fff}
-.brand-txt span{font-size:9px;letter-spacing:.2em;color:var(--gold-soft);text-transform:uppercase;opacity:.85;margin-top:3px}
-.nav.solid .brand-txt b{font-size:18px}
+.brand-txt{
+  display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;row-gap:1px;
+  font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.25;
+  letter-spacing:-0.015em;color:#fff;text-transform:none;
+}
+.brand-txt .bt-sep{color:rgba(201,169,97,.72);font-size:.92em;letter-spacing:0}
+.brand-txt .bt-name{color:var(--gold-soft)}
 .nav-links a.cur{color:#fff}
 .nav-links a.cur::after{right:0}
 
@@ -642,7 +643,7 @@ footer a{color:var(--gold-soft)}
 .brandband p{margin-top:12px;font-size:13.5px;line-height:1.85;color:rgba(255,255,255,.7);font-weight:300}
 .bb-card{background:rgba(255,255,255,.055);border:1px solid rgba(201,169,97,.4);border-radius:6px;padding:clamp(22px,3vw,32px);backdrop-filter:blur(6px)}
 .bb-card .who{display:flex;align-items:center;gap:13px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.14)}
-.bb-card .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#22344F,#0F1D36);border:1px solid rgba(201,169,97,.5);font-family:var(--serif);font-size:17px;color:var(--gold-soft);flex:none}
+.bb-card .av{width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;background:#F8F6F1;border:1px solid rgba(201,169,97,.55);box-shadow:0 0 0 3px rgba(201,169,97,.10)}
 .bb-card .who b{display:block;font-size:16.5px;color:#fff;letter-spacing:-0.02em}
 .bb-card .who span{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-top:2px}
 .bb-card .telrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:16px}
@@ -737,9 +738,9 @@ footer a{color:var(--gold-soft)}
   .hub-cap{display:none}
 }
 @media (max-width:640px){
-  .brand-mark{width:26px;height:26px}
-  .brand-txt b{font-size:17px}
-  .brand-txt span{font-size:8px;letter-spacing:.14em}
+  .brand{gap:8px}
+  .brand-mark{width:23px;height:23px}
+  .brand-txt{font-size:12.5px;column-gap:5px;line-height:1.32;letter-spacing:-0.01em}
   .nav-cta span.t{display:none}
   .catbar-in{padding:10px 18px;gap:8px}
   .catbar .lbl{display:none}
@@ -812,8 +813,6 @@ footer a{color:var(--gold-soft)}
 /* =====================================================================
    V2.2 — 모바일 헤더·카드 텍스트 보정
    ===================================================================== */
-.brand .brand-txt{display:flex;flex-direction:column}
-.brand .brand-txt span{display:block}
 .ccmeta dd,.ccmeta dd small{white-space:nowrap}
 
 .hub-cap{position:static;max-width:1320px;margin:0 auto;padding:0 28px 16px;text-align:right}
